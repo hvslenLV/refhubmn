@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { workspaceOptions } from "@/lib/workspace.functions";
 import { WorkspaceShell } from "@/components/refhub/workspace-shell";
 import { head, money, number } from "@/lib/refhub";
+import { SaleDialog } from "@/components/refhub/sale-dialog";
 
 export const Route = createFileRoute("/_authenticated/app/partners")({
   head: () => head("Түншүүд", "Аль түнш хэдэн даралт, борлуулалт авчирч, хэдэн төгрөгийн шимтгэл олсныг харах."),
@@ -22,7 +23,7 @@ function Partners() {
   const revenue = (id: string) => data.conversions.filter((c) => c.affiliate_id === id && c.status === "approved").reduce((t, c) => t + Number(c.revenue), 0);
   const rows = [...data.affiliates].sort((a, b) => Number(b.earnings) - Number(a.earnings));
   return <WorkspaceShell data={data}>
-    <div className="page-heading"><div><h1>Түншүүд</h1><p>Хэн хэдэн хүн авчирч, хэдэн төгрөгийн борлуулалт хийснийг эндээс харна.</p></div></div>
+    <div className="page-heading"><div><h1>Түншүүд</h1><p>Хэн хэдэн хүн авчирч, хэдэн төгрөгийн борлуулалт хийснийг эндээс харна.</p></div><SaleDialog affiliates={data.affiliates} /></div>
     {!rows.length ? <div className="empty-state"><Users size={35} />Одоогоор түнш алга. Кампанит ажилдаа түнш нэмэх эсвэл тэднийг «Бүх кампанит ажил» хэсгээс нэгдэхийг урина уу.</div> :
     <div className="table-wrap"><table className="data-table"><thead><tr><th>#</th><th>Түнш</th><th>Кампанит ажил</th><th>Даралт</th><th>Борлуулалт</th><th>Авчирсан орлого</th><th>Шимтгэл</th><th>Данс</th></tr></thead><tbody>
       {rows.map((a, i) => { const b = bank.get(a.id); return <tr key={a.id}>

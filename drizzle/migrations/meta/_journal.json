@@ -57,6 +57,13 @@
       "when": 1794685914081,
       "tag": "0007_partner_bank_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794686754491,
+      "tag": "0008_manual_conversion",
+      "breakpoints": true
     }
   ]
 }

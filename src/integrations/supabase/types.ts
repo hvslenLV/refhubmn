@@ -364,6 +364,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_manual_conversion: {
+        Args: { p_affiliate: string; p_order: string; p_revenue: number }
+        Returns: string
+      }
       admin_payment_list: { Args: never; Returns: Json }
       campaign_marketplace: {
         Args: never
