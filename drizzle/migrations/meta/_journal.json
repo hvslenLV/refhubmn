@@ -43,6 +43,13 @@
       "when": 1794684758623,
       "tag": "0005_join_campaign",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794685202151,
+      "tag": "0006_campaign_plan_limits",
+      "breakpoints": true
     }
   ]
 }
