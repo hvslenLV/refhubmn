@@ -1,0 +1,10 @@
+revoke execute on function public.owns_org(uuid) from public,anon,authenticated; grant execute on function public.owns_org(uuid) to authenticated;
+revoke execute on function public.handle_new_refhub_user() from public,anon,authenticated;
+revoke execute on function public.onboard_account(text) from public,anon,authenticated; grant execute on function public.onboard_account(text) to authenticated;
+revoke execute on function public.record_conversion(uuid,text,text,numeric) from public,anon,authenticated; grant execute on function public.record_conversion(uuid,text,text,numeric) to service_role;
+revoke execute on function public.review_conversion(uuid,text) from public,anon,authenticated; grant execute on function public.review_conversion(uuid,text) to authenticated;
+revoke execute on function public.create_payouts(date) from public,anon,authenticated; grant execute on function public.create_payouts(date) to authenticated;
+revoke execute on function public.mark_payout_paid(uuid) from public,anon,authenticated; grant execute on function public.mark_payout_paid(uuid) to authenticated;
+revoke execute on function public.workspace_stats() from public,anon,authenticated; grant execute on function public.workspace_stats() to authenticated;
+revoke execute on function public.log_click(text,text,text) from public,anon,authenticated; grant execute on function public.log_click(text,text,text) to anon,authenticated;
+revoke execute on function public.partner_stats(uuid) from public,anon,authenticated; grant execute on function public.partner_stats(uuid) to anon,authenticated;
