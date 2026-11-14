@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## RefHub architecture
+- Keep all public content at top-level routes and business workspace pages under the pathless authenticated layout, because browser sessions cannot gate SSR.
+- Use generated Cloud clients and owner-scoped database functions for workspace aggregation and status transitions, because totals and payouts must remain accurate beyond Data API pagination.
+- Keep profile fields separate from roles and enforce organization ownership in database policies, because editable profile data must never confer business access.
+- Conversion ingestion uses a campaign-scoped secret key in a public server endpoint; keep it off storefront code and load privileged clients only after verifying that key, because browser-submitted sales can be forged.

@@ -14,13 +14,305 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      affiliates: {
+        Row: {
+          campaign_id: string
+          code: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+          payout_note: string
+          portal_token: string
+          user_id: string | null
+        }
+        Insert: {
+          campaign_id: string
+          code?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name: string
+          payout_note?: string
+          portal_token?: string
+          user_id?: string | null
+        }
+        Update: {
+          campaign_id?: string
+          code?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          payout_note?: string
+          portal_token?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliates_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "affiliates_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaigns: {
+        Row: {
+          active: boolean
+          commission_type: string
+          commission_value: number
+          cookie_days: number
+          created_at: string
+          dest_url: string
+          id: string
+          name: string
+          org_id: string
+          slug: string
+          tracking_key: string
+        }
+        Insert: {
+          active?: boolean
+          commission_type?: string
+          commission_value?: number
+          cookie_days?: number
+          created_at?: string
+          dest_url: string
+          id?: string
+          name: string
+          org_id: string
+          slug: string
+          tracking_key?: string
+        }
+        Update: {
+          active?: boolean
+          commission_type?: string
+          commission_value?: number
+          cookie_days?: number
+          created_at?: string
+          dest_url?: string
+          id?: string
+          name?: string
+          org_id?: string
+          slug?: string
+          tracking_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaigns_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clicks: {
+        Row: {
+          affiliate_id: string
+          created_at: string
+          id: string
+          referrer: string | null
+          ua: string | null
+        }
+        Insert: {
+          affiliate_id: string
+          created_at?: string
+          id?: string
+          referrer?: string | null
+          ua?: string | null
+        }
+        Update: {
+          affiliate_id?: string
+          created_at?: string
+          id?: string
+          referrer?: string | null
+          ua?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clicks_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversions: {
+        Row: {
+          affiliate_id: string
+          commission: number
+          created_at: string
+          id: string
+          order_id: string
+          revenue: number
+          status: string
+        }
+        Insert: {
+          affiliate_id: string
+          commission: number
+          created_at?: string
+          id?: string
+          order_id: string
+          revenue: number
+          status?: string
+        }
+        Update: {
+          affiliate_id?: string
+          commission?: number
+          created_at?: string
+          id?: string
+          order_id?: string
+          revenue?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversions_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orgs: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          owner_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name?: string
+          owner_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          owner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orgs_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payouts: {
+        Row: {
+          affiliate_id: string
+          amount: number
+          created_at: string
+          id: string
+          paid_at: string | null
+          period: string
+          status: string
+        }
+        Insert: {
+          affiliate_id: string
+          amount: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          period: string
+          status?: string
+        }
+        Update: {
+          affiliate_id?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          period?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payouts_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          display_name: string
+          id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        Insert: {
+          role?: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_payouts: { Args: { p_period: string }; Returns: number }
+      log_click: {
+        Args: { p_code: string; p_referrer?: string; p_ua?: string }
+        Returns: string
+      }
+      mark_payout_paid: { Args: { p_id: string }; Returns: undefined }
+      onboard_account: { Args: { p_role?: string }; Returns: undefined }
+      owns_org: { Args: { p_org: string }; Returns: boolean }
+      partner_stats: { Args: { p_token: string }; Returns: Json }
+      record_conversion: {
+        Args: {
+          p_code: string
+          p_key: string
+          p_order: string
+          p_revenue: number
+        }
+        Returns: string
+      }
+      review_conversion: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
+      workspace_stats: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never
