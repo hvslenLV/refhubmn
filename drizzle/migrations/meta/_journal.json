@@ -64,6 +64,13 @@
       "when": 1794686754491,
       "tag": "0008_manual_conversion",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794686812869,
+      "tag": "0009_partner_pending_stats",
+      "breakpoints": true
     }
   ]
 }
