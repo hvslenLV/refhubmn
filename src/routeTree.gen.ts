@@ -20,6 +20,7 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated/app.admin'
 import { Route as AuthenticatedAppBillingRouteImport } from './routes/_authenticated/app.billing'
 import { Route as AuthenticatedAppCampaignsRouteImport } from './routes/_authenticated/app.campaigns'
+import { Route as AuthenticatedAppDemoRouteImport } from './routes/_authenticated/app.demo'
 import { Route as AuthenticatedAppExploreRouteImport } from './routes/_authenticated/app.explore'
 import { Route as AuthenticatedAppPayoutsRouteImport } from './routes/_authenticated/app.payouts'
 import { Route as ApiPublicConversionsRouteImport } from './routes/api/public/conversions'
@@ -81,6 +82,11 @@ const AuthenticatedAppCampaignsRoute =
     path: '/campaigns',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppDemoRoute = AuthenticatedAppDemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppExploreRoute = AuthenticatedAppExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/app/admin': typeof AuthenticatedAppAdminRoute
   '/app/billing': typeof AuthenticatedAppBillingRoute
   '/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
+  '/app/demo': typeof AuthenticatedAppDemoRoute
   '/app/explore': typeof AuthenticatedAppExploreRoute
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/r/$code': typeof RCodeRoute
   '/app/admin': typeof AuthenticatedAppAdminRoute
   '/app/billing': typeof AuthenticatedAppBillingRoute
+  '/app/demo': typeof AuthenticatedAppDemoRoute
   '/app/explore': typeof AuthenticatedAppExploreRoute
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/_authenticated/app/admin': typeof AuthenticatedAppAdminRoute
   '/_authenticated/app/billing': typeof AuthenticatedAppBillingRoute
   '/_authenticated/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
+  '/_authenticated/app/demo': typeof AuthenticatedAppDemoRoute
   '/_authenticated/app/explore': typeof AuthenticatedAppExploreRoute
   '/_authenticated/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/app/admin'
     | '/app/billing'
     | '/app/campaigns'
+    | '/app/demo'
     | '/app/explore'
     | '/app/payouts'
     | '/api/public/conversions'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/r/$code'
     | '/app/admin'
     | '/app/billing'
+    | '/app/demo'
     | '/app/explore'
     | '/app/payouts'
     | '/api/public/conversions'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/admin'
     | '/_authenticated/app/billing'
     | '/_authenticated/app/campaigns'
+    | '/_authenticated/app/demo'
     | '/_authenticated/app/explore'
     | '/_authenticated/app/payouts'
     | '/api/public/conversions'
@@ -302,6 +314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppCampaignsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/demo': {
+      id: '/_authenticated/app/demo'
+      path: '/demo'
+      fullPath: '/app/demo'
+      preLoaderRoute: typeof AuthenticatedAppDemoRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/explore': {
       id: '/_authenticated/app/explore'
       path: '/explore'
@@ -360,6 +379,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAdminRoute: typeof AuthenticatedAppAdminRoute
   AuthenticatedAppBillingRoute: typeof AuthenticatedAppBillingRoute
   AuthenticatedAppCampaignsRoute: typeof AuthenticatedAppCampaignsRouteWithChildren
+  AuthenticatedAppDemoRoute: typeof AuthenticatedAppDemoRoute
   AuthenticatedAppExploreRoute: typeof AuthenticatedAppExploreRoute
   AuthenticatedAppPayoutsRoute: typeof AuthenticatedAppPayoutsRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
@@ -369,6 +389,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAdminRoute: AuthenticatedAppAdminRoute,
   AuthenticatedAppBillingRoute: AuthenticatedAppBillingRoute,
   AuthenticatedAppCampaignsRoute: AuthenticatedAppCampaignsRouteWithChildren,
+  AuthenticatedAppDemoRoute: AuthenticatedAppDemoRoute,
   AuthenticatedAppExploreRoute: AuthenticatedAppExploreRoute,
   AuthenticatedAppPayoutsRoute: AuthenticatedAppPayoutsRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
