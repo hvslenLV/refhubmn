@@ -362,12 +362,14 @@ export type Database = {
           created_at: string
           dest_url: string
           id: string
+          joined: boolean
           name: string
           org_name: string
         }[]
       }
       create_payouts: { Args: { p_period: string }; Returns: number }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
+      join_campaign: { Args: { p_campaign: string }; Returns: string }
       log_click: {
         Args: { p_code: string; p_referrer?: string; p_ua?: string }
         Returns: string
