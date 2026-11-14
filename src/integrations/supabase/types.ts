@@ -206,18 +206,21 @@ export type Database = {
           id: string
           name: string
           owner_id: string
+          plan: string
         }
         Insert: {
           created_at?: string
           id?: string
           name?: string
           owner_id: string
+          plan?: string
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
           owner_id?: string
+          plan?: string
         }
         Relationships: [
           {
@@ -225,6 +228,50 @@ export type Database = {
             columns: ["owner_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_requests: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          org_id: string
+          payer_note: string
+          plan: string
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          org_id: string
+          payer_note?: string
+          plan: string
+          reviewed_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          org_id?: string
+          payer_note?: string
+          plan?: string
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "orgs"
             referencedColumns: ["id"]
           },
         ]
@@ -305,6 +352,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_payment_list: { Args: never; Returns: Json }
       create_payouts: { Args: { p_period: string }; Returns: number }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       log_click: {
@@ -327,6 +375,14 @@ export type Database = {
       review_conversion: {
         Args: { p_id: string; p_status: string }
         Returns: undefined
+      }
+      review_payment: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
+      submit_payment: {
+        Args: { p_note: string; p_plan: string }
+        Returns: string
       }
       workspace_stats: { Args: never; Returns: Json }
     }
