@@ -353,6 +353,19 @@ export type Database = {
     }
     Functions: {
       admin_payment_list: { Args: never; Returns: Json }
+      campaign_marketplace: {
+        Args: never
+        Returns: {
+          commission_type: string
+          commission_value: number
+          cookie_days: number
+          created_at: string
+          dest_url: string
+          id: string
+          name: string
+          org_name: string
+        }[]
+      }
       create_payouts: { Args: { p_period: string }; Returns: number }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       log_click: {
