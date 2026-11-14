@@ -144,3 +144,32 @@
 .preview-bar-25 { --bar-height: 72.36%; }
 .preview-bar-26 { --bar-height: 96.75%; }
 .preview-bar-27 { --bar-height: 78.05%; }
+/* Billing, explore & admin pages */
+.panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; }
+.panel h2 { font-size:17px; font-weight:700; margin-bottom:16px; }
+.billing-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:22px; align-items:start; }
+.plan-pick { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.plan-pick button { text-align:left; padding:18px; border:1.5px solid var(--border); border-radius:14px; background:var(--background); transition:border-color .15s, box-shadow .15s; }
+.plan-pick button[data-on="true"] { border-color:var(--primary); box-shadow:0 0 0 3px var(--accent); }
+.plan-pick strong { display:block; font-size:20px; font-weight:800; margin-top:6px; }
+.plan-pick span { font-size:12px; color:var(--muted-foreground); font-weight:600; }
+.bank-card { border-radius:16px; padding:24px; background:var(--primary); color:var(--primary-foreground); display:grid; gap:14px; }
+.bank-card small { display:block; opacity:.75; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.bank-card b { font-size:17px; font-weight:700; }
+.steps { counter-reset:s; display:grid; gap:12px; margin-top:20px; }
+.steps li { counter-increment:s; display:flex; gap:12px; font-size:13px; color:var(--muted-foreground); line-height:1.6; }
+.steps li::before { content:counter(s); flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:99px; background:var(--accent); color:var(--primary); font-weight:700; font-size:12px; }
+.plan-badge { display:inline-flex; padding:4px 12px; border-radius:99px; background:var(--accent); color:var(--primary); font-weight:700; font-size:12px; }
+.camp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+.camp-card { display:flex; flex-direction:column; gap:14px; padding:22px; border:1px solid var(--border); border-radius:16px; background:var(--card); transition:transform .15s, box-shadow .15s; }
+.camp-card:hover { transform:translateY(-2px); box-shadow:0 12px 30px -18px var(--primary); }
+.camp-org { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted-foreground); font-weight:600; }
+.camp-org i { font-style:normal; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--primary); font-weight:800; font-size:14px; }
+.camp-card h3 { font-size:17px; font-weight:700; }
+.camp-rate { display:flex; align-items:baseline; justify-content:space-between; padding:14px 16px; border-radius:12px; background:var(--accent); }
+.camp-rate strong { font-size:24px; font-weight:800; color:var(--primary); } .camp-rate span { font-size:12px; color:var(--muted-foreground); }
+.camp-link { font-size:12px; color:var(--muted-foreground); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.admin-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+.admin-stats div { padding:20px; border:1px solid var(--border); border-radius:14px; background:var(--card); font-size:12px; color:var(--muted-foreground); }
+.admin-stats strong { display:block; font-size:24px; color:var(--foreground); margin-top:6px; }
+@media (max-width:860px){ .billing-grid{grid-template-columns:1fr;} .admin-stats{grid-template-columns:1fr;} }
