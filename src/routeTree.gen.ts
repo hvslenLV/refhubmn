@@ -22,7 +22,9 @@ import { Route as AuthenticatedAppBillingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppCampaignsRouteImport } from './routes/_authenticated/app.campaigns'
 import { Route as AuthenticatedAppDemoRouteImport } from './routes/_authenticated/app.demo'
 import { Route as AuthenticatedAppExploreRouteImport } from './routes/_authenticated/app.explore'
+import { Route as AuthenticatedAppPartnersRouteImport } from './routes/_authenticated/app.partners'
 import { Route as AuthenticatedAppPayoutsRouteImport } from './routes/_authenticated/app.payouts'
+import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
 import { Route as ApiPublicConversionsRouteImport } from './routes/api/public/conversions'
 import { Route as AuthenticatedAppCampaignsIndexRouteImport } from './routes/_authenticated/app.campaigns.index'
 import { Route as AuthenticatedAppCampaignsIdRouteImport } from './routes/_authenticated/app.campaigns.$id'
@@ -92,11 +94,23 @@ const AuthenticatedAppExploreRoute = AuthenticatedAppExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppPartnersRoute =
+  AuthenticatedAppPartnersRouteImport.update({
+    id: '/partners',
+    path: '/partners',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppPayoutsRoute = AuthenticatedAppPayoutsRouteImport.update({
   id: '/payouts',
   path: '/payouts',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppSettingsRoute =
+  AuthenticatedAppSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const ApiPublicConversionsRoute = ApiPublicConversionsRouteImport.update({
   id: '/api/public/conversions',
   path: '/api/public/conversions',
@@ -127,7 +141,9 @@ export interface FileRoutesByFullPath {
   '/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
   '/app/demo': typeof AuthenticatedAppDemoRoute
   '/app/explore': typeof AuthenticatedAppExploreRoute
+  '/app/partners': typeof AuthenticatedAppPartnersRoute
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
+  '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
@@ -143,7 +159,9 @@ export interface FileRoutesByTo {
   '/app/billing': typeof AuthenticatedAppBillingRoute
   '/app/demo': typeof AuthenticatedAppDemoRoute
   '/app/explore': typeof AuthenticatedAppExploreRoute
+  '/app/partners': typeof AuthenticatedAppPartnersRoute
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
+  '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
@@ -163,7 +181,9 @@ export interface FileRoutesById {
   '/_authenticated/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
   '/_authenticated/app/demo': typeof AuthenticatedAppDemoRoute
   '/_authenticated/app/explore': typeof AuthenticatedAppExploreRoute
+  '/_authenticated/app/partners': typeof AuthenticatedAppPartnersRoute
   '/_authenticated/app/payouts': typeof AuthenticatedAppPayoutsRoute
+  '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
@@ -183,7 +203,9 @@ export interface FileRouteTypes {
     | '/app/campaigns'
     | '/app/demo'
     | '/app/explore'
+    | '/app/partners'
     | '/app/payouts'
+    | '/app/settings'
     | '/api/public/conversions'
     | '/app/'
     | '/app/campaigns/$id'
@@ -199,7 +221,9 @@ export interface FileRouteTypes {
     | '/app/billing'
     | '/app/demo'
     | '/app/explore'
+    | '/app/partners'
     | '/app/payouts'
+    | '/app/settings'
     | '/api/public/conversions'
     | '/app'
     | '/app/campaigns/$id'
@@ -218,7 +242,9 @@ export interface FileRouteTypes {
     | '/_authenticated/app/campaigns'
     | '/_authenticated/app/demo'
     | '/_authenticated/app/explore'
+    | '/_authenticated/app/partners'
     | '/_authenticated/app/payouts'
+    | '/_authenticated/app/settings'
     | '/api/public/conversions'
     | '/_authenticated/app/'
     | '/_authenticated/app/campaigns/$id'
@@ -328,11 +354,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppExploreRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/partners': {
+      id: '/_authenticated/app/partners'
+      path: '/partners'
+      fullPath: '/app/partners'
+      preLoaderRoute: typeof AuthenticatedAppPartnersRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/payouts': {
       id: '/_authenticated/app/payouts'
       path: '/payouts'
       fullPath: '/app/payouts'
       preLoaderRoute: typeof AuthenticatedAppPayoutsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/settings': {
+      id: '/_authenticated/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/api/public/conversions': {
@@ -381,7 +421,9 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppCampaignsRoute: typeof AuthenticatedAppCampaignsRouteWithChildren
   AuthenticatedAppDemoRoute: typeof AuthenticatedAppDemoRoute
   AuthenticatedAppExploreRoute: typeof AuthenticatedAppExploreRoute
+  AuthenticatedAppPartnersRoute: typeof AuthenticatedAppPartnersRoute
   AuthenticatedAppPayoutsRoute: typeof AuthenticatedAppPayoutsRoute
+  AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
@@ -391,7 +433,9 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppCampaignsRoute: AuthenticatedAppCampaignsRouteWithChildren,
   AuthenticatedAppDemoRoute: AuthenticatedAppDemoRoute,
   AuthenticatedAppExploreRoute: AuthenticatedAppExploreRoute,
+  AuthenticatedAppPartnersRoute: AuthenticatedAppPartnersRoute,
   AuthenticatedAppPayoutsRoute: AuthenticatedAppPayoutsRoute,
+  AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 

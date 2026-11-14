@@ -316,19 +316,31 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_holder: string
           avatar_url: string | null
+          bank_account: string
+          bank_name: string
           display_name: string
           id: string
+          phone: string
         }
         Insert: {
+          account_holder?: string
           avatar_url?: string | null
+          bank_account?: string
+          bank_name?: string
           display_name?: string
           id: string
+          phone?: string
         }
         Update: {
+          account_holder?: string
           avatar_url?: string | null
+          bank_account?: string
+          bank_name?: string
           display_name?: string
           id?: string
+          phone?: string
         }
         Relationships: []
       }
@@ -376,6 +388,16 @@ export type Database = {
       }
       mark_payout_paid: { Args: { p_id: string }; Returns: undefined }
       onboard_account: { Args: { p_role?: string }; Returns: undefined }
+      org_partner_accounts: {
+        Args: never
+        Returns: {
+          account_holder: string
+          affiliate_id: string
+          bank_account: string
+          bank_name: string
+          phone: string
+        }[]
+      }
       owns_org: { Args: { p_org: string }; Returns: boolean }
       partner_stats: { Args: { p_token: string }; Returns: Json }
       record_conversion: {

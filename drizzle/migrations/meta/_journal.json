@@ -50,6 +50,13 @@
       "when": 1794685202151,
       "tag": "0006_campaign_plan_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794685914081,
+      "tag": "0007_partner_bank_accounts",
+      "breakpoints": true
     }
   ]
 }
