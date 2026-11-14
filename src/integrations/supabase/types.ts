@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_users: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       affiliates: {
         Row: {
           campaign_id: string
@@ -291,6 +306,7 @@ export type Database = {
     }
     Functions: {
       create_payouts: { Args: { p_period: string }; Returns: number }
+      is_admin: { Args: { _user_id: string }; Returns: boolean }
       log_click: {
         Args: { p_code: string; p_referrer?: string; p_ua?: string }
         Returns: string

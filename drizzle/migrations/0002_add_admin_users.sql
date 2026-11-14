@@ -1,0 +1,6 @@
+create table public.admin_users(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz not null default now());
+grant select on public.admin_users to authenticated; grant all on public.admin_users to service_role;
+alter table public.admin_users enable row level security;
+create policy admin_own_read on public.admin_users for select to authenticated using(user_id=auth.uid());
+create or replace function public.is_admin(_user_id uuid) returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.admin_users where user_id=_user_id) $$;
+create or replace function public.handle_new_refhub_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into public.profiles(id,display_name) values(new.id,coalesce(new.raw_user_meta_data->>'display_name',split_part(new.email,'@',1),'')); insert into public.user_roles(user_id) values(new.id); insert into public.orgs(owner_id) values(new.id); if lower(new.email)='hvseldalai888@gmail.com' then insert into public.admin_users(user_id) values(new.id) on conflict do nothing; end if; return new; end $$;
