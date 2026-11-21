@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX clipping_unique_platform_video ON public.clipping_submissions(platform,(substring(video_url from '[^/]+$')));

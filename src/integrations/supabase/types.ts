@@ -1032,6 +1032,10 @@ export type Database = {
         Args: { p_action: string; p_payload?: Json }
         Returns: Json
       }
+      clipping_action_secure: {
+        Args: { p_action: string; p_payload?: Json }
+        Returns: Json
+      }
       clipping_balance: { Args: { p_campaign: string }; Returns: number }
       clipping_media_access: { Args: { p_path: string }; Returns: boolean }
       clipping_member: { Args: { p_id: string }; Returns: boolean }

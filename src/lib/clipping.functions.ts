@@ -1,0 +1,8 @@
+import {createServerFn} from '@tanstack/react-start';
+import {queryOptions} from '@tanstack/react-query';
+import {requireSupabaseAuth} from '@/integrations/supabase/auth-middleware';
+import {clipActionSchema,clipCampaignSchema,clipVideoSchema,clippingError,type ClippingData} from './clipping';
+import type {Json} from '@/integrations/supabase/types';
+export const getClipping=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const{data,error}=await context.supabase.rpc('clipping_snapshot');if(error)throw new Error('Clipping мэдээллийг ачаалж чадсангүй.');return data as unknown as ClippingData;});
+export const clippingOptions=()=>queryOptions({queryKey:['clipping'],queryFn:()=>getClipping(),staleTime:15000});
+export const clippingAction=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(input=>clipActionSchema.parse(input)).handler(async({data,context})=>{let payload=data.payload;if(data.action==='create_campaign'||data.action==='update_campaign')payload=clipCampaignSchema.parse(payload);if(data.action==='submit_video')payload=clipVideoSchema.parse(payload);const{data:result,error}=await context.supabase.rpc('clipping_action_secure',{p_action:data.action,p_payload:payload as Json});if(error)throw new Error(clippingError(error.message));return result as {id?:string;ok?:boolean;duplicate?:boolean;reward?:number;fee?:number;gross?:number};});

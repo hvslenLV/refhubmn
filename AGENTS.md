@@ -34,3 +34,8 @@ use the editor.
 - Use generated Cloud clients and owner-scoped database functions for workspace aggregation and status transitions, because totals and payouts must remain accurate beyond Data API pagination.
 - Keep profile fields separate from roles and enforce organization ownership in database policies, because editable profile data must never confer business access.
 - Conversion ingestion uses a campaign-scoped secret key in a public server endpoint; keep it off storefront code and load privileged clients only after verifying that key, because browser-submitted sales can be forged.
+- Keep Clipping capabilities, campaigns, submissions and financial records in separate clipping-prefixed tables and authenticated routes; reuse profiles and admin membership without changing Affiliate roles, because both products must coexist.
+- Clipping financial mutations go through authenticated server functions to clipping_action_secure; the internal clipping_action RPC is not executable by users, because normalization and final-closure guards must not be bypassed. Campaign/profile locks, batch keys and immutable ledgers serialize financial changes.
+- Clipping financial tests execute the applied migrations in isolated PGlite PostgreSQL; never seed fake financial activity in the shared Cloud database, because tests must not pollute user balances or immutable audit records.
+- Clipping snapshots redact membership-only source fields and direct campaign reads are column-restricted, because hiding source links in the UI cannot protect private media.
+- Clipping files use a private Storage bucket with owner/member/admin-scoped signed URLs, because source media, evidence and banking information must not leak through public assets.

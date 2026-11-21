@@ -20,6 +20,7 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated/app.admin'
 import { Route as AuthenticatedAppBillingRouteImport } from './routes/_authenticated/app.billing'
 import { Route as AuthenticatedAppCampaignsRouteImport } from './routes/_authenticated/app.campaigns'
+import { Route as AuthenticatedAppClippingRouteImport } from './routes/_authenticated/app.clipping'
 import { Route as AuthenticatedAppDemoRouteImport } from './routes/_authenticated/app.demo'
 import { Route as AuthenticatedAppExploreRouteImport } from './routes/_authenticated/app.explore'
 import { Route as AuthenticatedAppPartnersRouteImport } from './routes/_authenticated/app.partners'
@@ -28,6 +29,14 @@ import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenti
 import { Route as ApiPublicConversionsRouteImport } from './routes/api/public/conversions'
 import { Route as AuthenticatedAppCampaignsIndexRouteImport } from './routes/_authenticated/app.campaigns.index'
 import { Route as AuthenticatedAppCampaignsIdRouteImport } from './routes/_authenticated/app.campaigns.$id'
+import { Route as AuthenticatedAppClippingIndexRouteImport } from './routes/_authenticated/app.clipping.index'
+import { Route as AuthenticatedAppClippingIdRouteImport } from './routes/_authenticated/app.clipping.$id'
+import { Route as AuthenticatedAppClippingAdminRouteImport } from './routes/_authenticated/app.clipping.admin'
+import { Route as AuthenticatedAppClippingAdvertiserRouteImport } from './routes/_authenticated/app.clipping.advertiser'
+import { Route as AuthenticatedAppClippingEarningsRouteImport } from './routes/_authenticated/app.clipping.earnings'
+import { Route as AuthenticatedAppClippingOverviewRouteImport } from './routes/_authenticated/app.clipping.overview'
+import { Route as AuthenticatedAppClippingVideosRouteImport } from './routes/_authenticated/app.clipping.videos'
+import { Route as AuthenticatedAppClippingWithdrawalsRouteImport } from './routes/_authenticated/app.clipping.withdrawals'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,6 +93,12 @@ const AuthenticatedAppCampaignsRoute =
     path: '/campaigns',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppClippingRoute =
+  AuthenticatedAppClippingRouteImport.update({
+    id: '/clipping',
+    path: '/clipping',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppDemoRoute = AuthenticatedAppDemoRouteImport.update({
   id: '/demo',
   path: '/demo',
@@ -128,6 +143,54 @@ const AuthenticatedAppCampaignsIdRoute =
     path: '/$id',
     getParentRoute: () => AuthenticatedAppCampaignsRoute,
   } as any)
+const AuthenticatedAppClippingIndexRoute =
+  AuthenticatedAppClippingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingIdRoute =
+  AuthenticatedAppClippingIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingAdminRoute =
+  AuthenticatedAppClippingAdminRouteImport.update({
+    id: '/admin',
+    path: '/admin',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingAdvertiserRoute =
+  AuthenticatedAppClippingAdvertiserRouteImport.update({
+    id: '/advertiser',
+    path: '/advertiser',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingEarningsRoute =
+  AuthenticatedAppClippingEarningsRouteImport.update({
+    id: '/earnings',
+    path: '/earnings',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingOverviewRoute =
+  AuthenticatedAppClippingOverviewRouteImport.update({
+    id: '/overview',
+    path: '/overview',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingVideosRoute =
+  AuthenticatedAppClippingVideosRouteImport.update({
+    id: '/videos',
+    path: '/videos',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
+const AuthenticatedAppClippingWithdrawalsRoute =
+  AuthenticatedAppClippingWithdrawalsRouteImport.update({
+    id: '/withdrawals',
+    path: '/withdrawals',
+    getParentRoute: () => AuthenticatedAppClippingRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -139,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/app/admin': typeof AuthenticatedAppAdminRoute
   '/app/billing': typeof AuthenticatedAppBillingRoute
   '/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
+  '/app/clipping': typeof AuthenticatedAppClippingRouteWithChildren
   '/app/demo': typeof AuthenticatedAppDemoRoute
   '/app/explore': typeof AuthenticatedAppExploreRoute
   '/app/partners': typeof AuthenticatedAppPartnersRoute
@@ -147,7 +211,15 @@ export interface FileRoutesByFullPath {
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
+  '/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
+  '/app/clipping/admin': typeof AuthenticatedAppClippingAdminRoute
+  '/app/clipping/advertiser': typeof AuthenticatedAppClippingAdvertiserRoute
+  '/app/clipping/earnings': typeof AuthenticatedAppClippingEarningsRoute
+  '/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
+  '/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
+  '/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
   '/app/campaigns/': typeof AuthenticatedAppCampaignsIndexRoute
+  '/app/clipping/': typeof AuthenticatedAppClippingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -165,7 +237,15 @@ export interface FileRoutesByTo {
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
+  '/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
+  '/app/clipping/admin': typeof AuthenticatedAppClippingAdminRoute
+  '/app/clipping/advertiser': typeof AuthenticatedAppClippingAdvertiserRoute
+  '/app/clipping/earnings': typeof AuthenticatedAppClippingEarningsRoute
+  '/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
+  '/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
+  '/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
   '/app/campaigns': typeof AuthenticatedAppCampaignsIndexRoute
+  '/app/clipping': typeof AuthenticatedAppClippingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +259,7 @@ export interface FileRoutesById {
   '/_authenticated/app/admin': typeof AuthenticatedAppAdminRoute
   '/_authenticated/app/billing': typeof AuthenticatedAppBillingRoute
   '/_authenticated/app/campaigns': typeof AuthenticatedAppCampaignsRouteWithChildren
+  '/_authenticated/app/clipping': typeof AuthenticatedAppClippingRouteWithChildren
   '/_authenticated/app/demo': typeof AuthenticatedAppDemoRoute
   '/_authenticated/app/explore': typeof AuthenticatedAppExploreRoute
   '/_authenticated/app/partners': typeof AuthenticatedAppPartnersRoute
@@ -187,7 +268,15 @@ export interface FileRoutesById {
   '/api/public/conversions': typeof ApiPublicConversionsRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
+  '/_authenticated/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
+  '/_authenticated/app/clipping/admin': typeof AuthenticatedAppClippingAdminRoute
+  '/_authenticated/app/clipping/advertiser': typeof AuthenticatedAppClippingAdvertiserRoute
+  '/_authenticated/app/clipping/earnings': typeof AuthenticatedAppClippingEarningsRoute
+  '/_authenticated/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
+  '/_authenticated/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
+  '/_authenticated/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
   '/_authenticated/app/campaigns/': typeof AuthenticatedAppCampaignsIndexRoute
+  '/_authenticated/app/clipping/': typeof AuthenticatedAppClippingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +290,7 @@ export interface FileRouteTypes {
     | '/app/admin'
     | '/app/billing'
     | '/app/campaigns'
+    | '/app/clipping'
     | '/app/demo'
     | '/app/explore'
     | '/app/partners'
@@ -209,7 +299,15 @@ export interface FileRouteTypes {
     | '/api/public/conversions'
     | '/app/'
     | '/app/campaigns/$id'
+    | '/app/clipping/$id'
+    | '/app/clipping/admin'
+    | '/app/clipping/advertiser'
+    | '/app/clipping/earnings'
+    | '/app/clipping/overview'
+    | '/app/clipping/videos'
+    | '/app/clipping/withdrawals'
     | '/app/campaigns/'
+    | '/app/clipping/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,7 +325,15 @@ export interface FileRouteTypes {
     | '/api/public/conversions'
     | '/app'
     | '/app/campaigns/$id'
+    | '/app/clipping/$id'
+    | '/app/clipping/admin'
+    | '/app/clipping/advertiser'
+    | '/app/clipping/earnings'
+    | '/app/clipping/overview'
+    | '/app/clipping/videos'
+    | '/app/clipping/withdrawals'
     | '/app/campaigns'
+    | '/app/clipping'
   id:
     | '__root__'
     | '/'
@@ -240,6 +346,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/admin'
     | '/_authenticated/app/billing'
     | '/_authenticated/app/campaigns'
+    | '/_authenticated/app/clipping'
     | '/_authenticated/app/demo'
     | '/_authenticated/app/explore'
     | '/_authenticated/app/partners'
@@ -248,7 +355,15 @@ export interface FileRouteTypes {
     | '/api/public/conversions'
     | '/_authenticated/app/'
     | '/_authenticated/app/campaigns/$id'
+    | '/_authenticated/app/clipping/$id'
+    | '/_authenticated/app/clipping/admin'
+    | '/_authenticated/app/clipping/advertiser'
+    | '/_authenticated/app/clipping/earnings'
+    | '/_authenticated/app/clipping/overview'
+    | '/_authenticated/app/clipping/videos'
+    | '/_authenticated/app/clipping/withdrawals'
     | '/_authenticated/app/campaigns/'
+    | '/_authenticated/app/clipping/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -340,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppCampaignsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/clipping': {
+      id: '/_authenticated/app/clipping'
+      path: '/clipping'
+      fullPath: '/app/clipping'
+      preLoaderRoute: typeof AuthenticatedAppClippingRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/demo': {
       id: '/_authenticated/app/demo'
       path: '/demo'
@@ -396,6 +518,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppCampaignsIdRouteImport
       parentRoute: typeof AuthenticatedAppCampaignsRoute
     }
+    '/_authenticated/app/clipping/': {
+      id: '/_authenticated/app/clipping/'
+      path: '/'
+      fullPath: '/app/clipping/'
+      preLoaderRoute: typeof AuthenticatedAppClippingIndexRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/$id': {
+      id: '/_authenticated/app/clipping/$id'
+      path: '/$id'
+      fullPath: '/app/clipping/$id'
+      preLoaderRoute: typeof AuthenticatedAppClippingIdRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/admin': {
+      id: '/_authenticated/app/clipping/admin'
+      path: '/admin'
+      fullPath: '/app/clipping/admin'
+      preLoaderRoute: typeof AuthenticatedAppClippingAdminRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/advertiser': {
+      id: '/_authenticated/app/clipping/advertiser'
+      path: '/advertiser'
+      fullPath: '/app/clipping/advertiser'
+      preLoaderRoute: typeof AuthenticatedAppClippingAdvertiserRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/earnings': {
+      id: '/_authenticated/app/clipping/earnings'
+      path: '/earnings'
+      fullPath: '/app/clipping/earnings'
+      preLoaderRoute: typeof AuthenticatedAppClippingEarningsRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/overview': {
+      id: '/_authenticated/app/clipping/overview'
+      path: '/overview'
+      fullPath: '/app/clipping/overview'
+      preLoaderRoute: typeof AuthenticatedAppClippingOverviewRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/videos': {
+      id: '/_authenticated/app/clipping/videos'
+      path: '/videos'
+      fullPath: '/app/clipping/videos'
+      preLoaderRoute: typeof AuthenticatedAppClippingVideosRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
+    '/_authenticated/app/clipping/withdrawals': {
+      id: '/_authenticated/app/clipping/withdrawals'
+      path: '/withdrawals'
+      fullPath: '/app/clipping/withdrawals'
+      preLoaderRoute: typeof AuthenticatedAppClippingWithdrawalsRouteImport
+      parentRoute: typeof AuthenticatedAppClippingRoute
+    }
   }
 }
 
@@ -415,10 +593,43 @@ const AuthenticatedAppCampaignsRouteWithChildren =
     AuthenticatedAppCampaignsRouteChildren,
   )
 
+interface AuthenticatedAppClippingRouteChildren {
+  AuthenticatedAppClippingIdRoute: typeof AuthenticatedAppClippingIdRoute
+  AuthenticatedAppClippingAdminRoute: typeof AuthenticatedAppClippingAdminRoute
+  AuthenticatedAppClippingAdvertiserRoute: typeof AuthenticatedAppClippingAdvertiserRoute
+  AuthenticatedAppClippingEarningsRoute: typeof AuthenticatedAppClippingEarningsRoute
+  AuthenticatedAppClippingOverviewRoute: typeof AuthenticatedAppClippingOverviewRoute
+  AuthenticatedAppClippingVideosRoute: typeof AuthenticatedAppClippingVideosRoute
+  AuthenticatedAppClippingWithdrawalsRoute: typeof AuthenticatedAppClippingWithdrawalsRoute
+  AuthenticatedAppClippingIndexRoute: typeof AuthenticatedAppClippingIndexRoute
+}
+
+const AuthenticatedAppClippingRouteChildren: AuthenticatedAppClippingRouteChildren =
+  {
+    AuthenticatedAppClippingIdRoute: AuthenticatedAppClippingIdRoute,
+    AuthenticatedAppClippingAdminRoute: AuthenticatedAppClippingAdminRoute,
+    AuthenticatedAppClippingAdvertiserRoute:
+      AuthenticatedAppClippingAdvertiserRoute,
+    AuthenticatedAppClippingEarningsRoute:
+      AuthenticatedAppClippingEarningsRoute,
+    AuthenticatedAppClippingOverviewRoute:
+      AuthenticatedAppClippingOverviewRoute,
+    AuthenticatedAppClippingVideosRoute: AuthenticatedAppClippingVideosRoute,
+    AuthenticatedAppClippingWithdrawalsRoute:
+      AuthenticatedAppClippingWithdrawalsRoute,
+    AuthenticatedAppClippingIndexRoute: AuthenticatedAppClippingIndexRoute,
+  }
+
+const AuthenticatedAppClippingRouteWithChildren =
+  AuthenticatedAppClippingRoute._addFileChildren(
+    AuthenticatedAppClippingRouteChildren,
+  )
+
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAdminRoute: typeof AuthenticatedAppAdminRoute
   AuthenticatedAppBillingRoute: typeof AuthenticatedAppBillingRoute
   AuthenticatedAppCampaignsRoute: typeof AuthenticatedAppCampaignsRouteWithChildren
+  AuthenticatedAppClippingRoute: typeof AuthenticatedAppClippingRouteWithChildren
   AuthenticatedAppDemoRoute: typeof AuthenticatedAppDemoRoute
   AuthenticatedAppExploreRoute: typeof AuthenticatedAppExploreRoute
   AuthenticatedAppPartnersRoute: typeof AuthenticatedAppPartnersRoute
@@ -431,6 +642,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAdminRoute: AuthenticatedAppAdminRoute,
   AuthenticatedAppBillingRoute: AuthenticatedAppBillingRoute,
   AuthenticatedAppCampaignsRoute: AuthenticatedAppCampaignsRouteWithChildren,
+  AuthenticatedAppClippingRoute: AuthenticatedAppClippingRouteWithChildren,
   AuthenticatedAppDemoRoute: AuthenticatedAppDemoRoute,
   AuthenticatedAppExploreRoute: AuthenticatedAppExploreRoute,
   AuthenticatedAppPartnersRoute: AuthenticatedAppPartnersRoute,
