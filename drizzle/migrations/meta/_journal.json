@@ -71,6 +71,13 @@
       "when": 1794686812869,
       "tag": "0009_partner_pending_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795294091380,
+      "tag": "0010_clipping_marketplace_finance",
+      "breakpoints": true
     }
   ]
 }

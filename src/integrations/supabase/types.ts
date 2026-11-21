@@ -162,6 +162,651 @@ export type Database = {
           },
         ]
       }
+      clipping_admin_reviews: {
+        Row: {
+          action: string
+          campaign_id: string | null
+          created_at: string
+          created_by: string
+          funding_id: string | null
+          id: string
+          note: string
+          payout_id: string | null
+          submission_id: string | null
+        }
+        Insert: {
+          action: string
+          campaign_id?: string | null
+          created_at?: string
+          created_by: string
+          funding_id?: string | null
+          id?: string
+          note?: string
+          payout_id?: string | null
+          submission_id?: string | null
+        }
+        Update: {
+          action?: string
+          campaign_id?: string | null
+          created_at?: string
+          created_by?: string
+          funding_id?: string | null
+          id?: string
+          note?: string
+          payout_id?: string | null
+          submission_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_admin_reviews_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_admin_reviews_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_admin_reviews_funding_id_fkey"
+            columns: ["funding_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_funding_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_admin_reviews_payout_id_fkey"
+            columns: ["payout_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_payouts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_admin_reviews_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_budget_transactions: {
+        Row: {
+          amount: number
+          campaign_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          reference_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          campaign_id?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          kind: string
+          reference_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          campaign_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          reference_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_budget_transactions_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_budget_transactions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_budget_transactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_campaign_members: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_campaign_members_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_campaign_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_campaigns: {
+        Row: {
+          brand_name: string
+          budget: number
+          cpa_rate: number
+          cpm_rate: number
+          created_at: string
+          created_by: string
+          description: string
+          ends_at: string
+          forbidden_content: string
+          hashtags: string
+          id: string
+          instructions: string
+          max_clippers: number
+          max_total_payout: number
+          max_video_payout: number
+          payment_model: string
+          platforms: string[]
+          review_note: string
+          source_path: string
+          source_url: string
+          starts_at: string
+          status: string
+          thumbnail_path: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brand_name: string
+          budget: number
+          cpa_rate?: number
+          cpm_rate?: number
+          created_at?: string
+          created_by: string
+          description?: string
+          ends_at: string
+          forbidden_content?: string
+          hashtags?: string
+          id?: string
+          instructions?: string
+          max_clippers?: number
+          max_total_payout: number
+          max_video_payout: number
+          payment_model: string
+          platforms?: string[]
+          review_note?: string
+          source_path?: string
+          source_url?: string
+          starts_at: string
+          status?: string
+          thumbnail_path?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          brand_name?: string
+          budget?: number
+          cpa_rate?: number
+          cpm_rate?: number
+          created_at?: string
+          created_by?: string
+          description?: string
+          ends_at?: string
+          forbidden_content?: string
+          hashtags?: string
+          id?: string
+          instructions?: string
+          max_clippers?: number
+          max_total_payout?: number
+          max_video_payout?: number
+          payment_model?: string
+          platforms?: string[]
+          review_note?: string
+          source_path?: string
+          source_url?: string
+          starts_at?: string
+          status?: string
+          thumbnail_path?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_campaigns_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_earnings: {
+        Row: {
+          amount: number
+          batch_id: string
+          campaign_id: string
+          created_at: string
+          created_by: string
+          gross_spend: number
+          id: string
+          platform_fee: number
+          submission_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          batch_id: string
+          campaign_id: string
+          created_at?: string
+          created_by: string
+          gross_spend: number
+          id?: string
+          platform_fee: number
+          submission_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          batch_id?: string
+          campaign_id?: string
+          created_at?: string
+          created_by?: string
+          gross_spend?: number
+          id?: string
+          platform_fee?: number
+          submission_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_earnings_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: true
+            referencedRelation: "clipping_view_logs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_earnings_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_earnings_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_earnings_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_submissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_earnings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_funding_requests: {
+        Row: {
+          account_holder: string
+          amount: number
+          bank_account: string
+          bank_name: string
+          campaign_id: string
+          created_at: string
+          id: string
+          kind: string
+          reference: string
+          review_note: string
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          account_holder?: string
+          amount: number
+          bank_account?: string
+          bank_name?: string
+          campaign_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          reference: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          account_holder?: string
+          amount?: number
+          bank_account?: string
+          bank_name?: string
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          reference?: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_funding_requests_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_funding_requests_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_funding_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_payouts: {
+        Row: {
+          account_holder: string
+          amount: number
+          bank_account: string
+          bank_name: string
+          created_at: string
+          created_by: string
+          id: string
+          paid_at: string | null
+          payment_reference: string
+          review_note: string
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          account_holder: string
+          amount: number
+          bank_account: string
+          bank_name: string
+          created_at?: string
+          created_by: string
+          id?: string
+          paid_at?: string | null
+          payment_reference?: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          account_holder?: string
+          amount?: number
+          bank_account?: string
+          bank_name?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          paid_at?: string | null
+          payment_reference?: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_payouts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_payouts_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_payouts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_submissions: {
+        Row: {
+          campaign_id: string
+          caption: string
+          claimed_views: number
+          created_at: string
+          created_by: string
+          evidence_path: string
+          fraud_flag: boolean
+          id: string
+          notes: string
+          platform: string
+          published_at: string
+          review_note: string
+          status: string
+          updated_at: string
+          verified_conversions: number
+          verified_views: number
+          video_url: string
+        }
+        Insert: {
+          campaign_id: string
+          caption?: string
+          claimed_views?: number
+          created_at?: string
+          created_by: string
+          evidence_path?: string
+          fraud_flag?: boolean
+          id?: string
+          notes?: string
+          platform: string
+          published_at: string
+          review_note?: string
+          status?: string
+          updated_at?: string
+          verified_conversions?: number
+          verified_views?: number
+          video_url: string
+        }
+        Update: {
+          campaign_id?: string
+          caption?: string
+          claimed_views?: number
+          created_at?: string
+          created_by?: string
+          evidence_path?: string
+          fraud_flag?: boolean
+          id?: string
+          notes?: string
+          platform?: string
+          published_at?: string
+          review_note?: string
+          status?: string
+          updated_at?: string
+          verified_conversions?: number
+          verified_views?: number
+          video_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_submissions_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_submissions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_user_roles: {
+        Row: {
+          created_at: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_user_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clipping_view_logs: {
+        Row: {
+          batch_key: string
+          campaign_id: string
+          created_at: string
+          created_by: string
+          delta_conversions: number
+          delta_views: number
+          evidence: string
+          id: string
+          submission_id: string
+          total_conversions: number
+          total_views: number
+          user_id: string
+        }
+        Insert: {
+          batch_key: string
+          campaign_id: string
+          created_at?: string
+          created_by: string
+          delta_conversions: number
+          delta_views: number
+          evidence: string
+          id?: string
+          submission_id: string
+          total_conversions: number
+          total_views: number
+          user_id: string
+        }
+        Update: {
+          batch_key?: string
+          campaign_id?: string
+          created_at?: string
+          created_by?: string
+          delta_conversions?: number
+          delta_views?: number
+          evidence?: string
+          id?: string
+          submission_id?: string
+          total_conversions?: number
+          total_views?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_view_logs_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_view_logs_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_view_logs_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_submissions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clipping_view_logs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversions: {
         Row: {
           affiliate_id: string
@@ -383,6 +1028,15 @@ export type Database = {
           org_name: string
         }[]
       }
+      clipping_action: {
+        Args: { p_action: string; p_payload?: Json }
+        Returns: Json
+      }
+      clipping_balance: { Args: { p_campaign: string }; Returns: number }
+      clipping_media_access: { Args: { p_path: string }; Returns: boolean }
+      clipping_member: { Args: { p_id: string }; Returns: boolean }
+      clipping_owns: { Args: { p_id: string }; Returns: boolean }
+      clipping_snapshot: { Args: never; Returns: Json }
       create_payouts: { Args: { p_period: string }; Returns: number }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       join_campaign: { Args: { p_campaign: string }; Returns: string }
