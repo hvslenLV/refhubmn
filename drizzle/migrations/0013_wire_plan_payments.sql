@@ -1,0 +1,5 @@
+ALTER TABLE public.payment_requests ADD COLUMN wire_intent_id text UNIQUE;
+CREATE FUNCTION public.wire_attach(p_id uuid, p_intent text) RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path=public AS $$ UPDATE public.payment_requests SET wire_intent_id=p_intent WHERE id=p_id AND status='pending' AND wire_intent_id IS NULL $$;
+CREATE FUNCTION public.wire_mark_paid(p_intent text, p_amount numeric) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE v public.payment_requests; BEGIN UPDATE public.payment_requests SET status='approved', reviewed_at=now() WHERE wire_intent_id=p_intent AND status='pending' AND amount=p_amount RETURNING * INTO v; IF v.id IS NULL THEN RETURN false; END IF; UPDATE public.orgs SET plan=v.plan WHERE id=v.org_id; RETURN true; END $$;
+REVOKE ALL ON FUNCTION public.wire_attach(uuid,text) FROM public,anon,authenticated; GRANT EXECUTE ON FUNCTION public.wire_attach(uuid,text) TO service_role;
+REVOKE ALL ON FUNCTION public.wire_mark_paid(text,numeric) FROM public,anon,authenticated; GRANT EXECUTE ON FUNCTION public.wire_mark_paid(text,numeric) TO service_role;

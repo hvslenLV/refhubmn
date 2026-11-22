@@ -27,6 +27,7 @@ import { Route as AuthenticatedAppPartnersRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppPayoutsRouteImport } from './routes/_authenticated/app.payouts'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
 import { Route as ApiPublicConversionsRouteImport } from './routes/api/public/conversions'
+import { Route as ApiPublicWireRouteImport } from './routes/api/public/wire'
 import { Route as AuthenticatedAppCampaignsIndexRouteImport } from './routes/_authenticated/app.campaigns.index'
 import { Route as AuthenticatedAppCampaignsIdRouteImport } from './routes/_authenticated/app.campaigns.$id'
 import { Route as AuthenticatedAppClippingIndexRouteImport } from './routes/_authenticated/app.clipping.index'
@@ -131,6 +132,11 @@ const ApiPublicConversionsRoute = ApiPublicConversionsRouteImport.update({
   path: '/api/public/conversions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWireRoute = ApiPublicWireRouteImport.update({
+  id: '/api/public/wire',
+  path: '/api/public/wire',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAppCampaignsIndexRoute =
   AuthenticatedAppCampaignsIndexRouteImport.update({
     id: '/',
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
+  '/api/public/wire': typeof ApiPublicWireRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
   '/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
+  '/api/public/wire': typeof ApiPublicWireRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
   '/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/_authenticated/app/payouts': typeof AuthenticatedAppPayoutsRoute
   '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
   '/api/public/conversions': typeof ApiPublicConversionsRoute
+  '/api/public/wire': typeof ApiPublicWireRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/campaigns/$id': typeof AuthenticatedAppCampaignsIdRoute
   '/_authenticated/app/clipping/$id': typeof AuthenticatedAppClippingIdRoute
@@ -297,6 +306,7 @@ export interface FileRouteTypes {
     | '/app/payouts'
     | '/app/settings'
     | '/api/public/conversions'
+    | '/api/public/wire'
     | '/app/'
     | '/app/campaigns/$id'
     | '/app/clipping/$id'
@@ -323,6 +333,7 @@ export interface FileRouteTypes {
     | '/app/payouts'
     | '/app/settings'
     | '/api/public/conversions'
+    | '/api/public/wire'
     | '/app'
     | '/app/campaigns/$id'
     | '/app/clipping/$id'
@@ -353,6 +364,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/payouts'
     | '/_authenticated/app/settings'
     | '/api/public/conversions'
+    | '/api/public/wire'
     | '/_authenticated/app/'
     | '/_authenticated/app/campaigns/$id'
     | '/_authenticated/app/clipping/$id'
@@ -374,6 +386,7 @@ export interface RootRouteChildren {
   PTokenRoute: typeof PTokenRoute
   RCodeRoute: typeof RCodeRoute
   ApiPublicConversionsRoute: typeof ApiPublicConversionsRoute
+  ApiPublicWireRoute: typeof ApiPublicWireRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -502,6 +515,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/conversions'
       fullPath: '/api/public/conversions'
       preLoaderRoute: typeof ApiPublicConversionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wire': {
+      id: '/api/public/wire'
+      path: '/api/public/wire'
+      fullPath: '/api/public/wire'
+      preLoaderRoute: typeof ApiPublicWireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/app/campaigns/': {
@@ -673,6 +693,7 @@ const rootRouteChildren: RootRouteChildren = {
   PTokenRoute: PTokenRoute,
   RCodeRoute: RCodeRoute,
   ApiPublicConversionsRoute: ApiPublicConversionsRoute,
+  ApiPublicWireRoute: ApiPublicWireRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

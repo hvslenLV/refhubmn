@@ -888,6 +888,7 @@ export type Database = {
           reviewed_at: string | null
           status: string
           user_id: string
+          wire_intent_id: string | null
         }
         Insert: {
           amount: number
@@ -899,6 +900,7 @@ export type Database = {
           reviewed_at?: string | null
           status?: string
           user_id: string
+          wire_intent_id?: string | null
         }
         Update: {
           amount?: number
@@ -910,6 +912,7 @@ export type Database = {
           reviewed_at?: string | null
           status?: string
           user_id?: string
+          wire_intent_id?: string | null
         }
         Relationships: [
           {
@@ -1082,6 +1085,14 @@ export type Database = {
       submit_payment: {
         Args: { p_note: string; p_plan: string }
         Returns: string
+      }
+      wire_attach: {
+        Args: { p_id: string; p_intent: string }
+        Returns: undefined
+      }
+      wire_mark_paid: {
+        Args: { p_amount: number; p_intent: string }
+        Returns: boolean
       }
       workspace_stats: { Args: never; Returns: Json }
     }
