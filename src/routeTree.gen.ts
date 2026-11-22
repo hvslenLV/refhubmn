@@ -38,6 +38,7 @@ import { Route as AuthenticatedAppClippingEarningsRouteImport } from './routes/_
 import { Route as AuthenticatedAppClippingOverviewRouteImport } from './routes/_authenticated/app.clipping.overview'
 import { Route as AuthenticatedAppClippingVideosRouteImport } from './routes/_authenticated/app.clipping.videos'
 import { Route as AuthenticatedAppClippingWithdrawalsRouteImport } from './routes/_authenticated/app.clipping.withdrawals'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -197,6 +198,12 @@ const AuthenticatedAppClippingWithdrawalsRoute =
     path: '/withdrawals',
     getParentRoute: () => AuthenticatedAppClippingRoute,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
   '/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
   '/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/campaigns/': typeof AuthenticatedAppCampaignsIndexRoute
   '/app/clipping/': typeof AuthenticatedAppClippingIndexRoute
 }
@@ -252,6 +260,7 @@ export interface FileRoutesByTo {
   '/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
   '/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
   '/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/campaigns': typeof AuthenticatedAppCampaignsIndexRoute
   '/app/clipping': typeof AuthenticatedAppClippingIndexRoute
 }
@@ -284,6 +293,7 @@ export interface FileRoutesById {
   '/_authenticated/app/clipping/overview': typeof AuthenticatedAppClippingOverviewRoute
   '/_authenticated/app/clipping/videos': typeof AuthenticatedAppClippingVideosRoute
   '/_authenticated/app/clipping/withdrawals': typeof AuthenticatedAppClippingWithdrawalsRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/_authenticated/app/campaigns/': typeof AuthenticatedAppCampaignsIndexRoute
   '/_authenticated/app/clipping/': typeof AuthenticatedAppClippingIndexRoute
 }
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/app/clipping/overview'
     | '/app/clipping/videos'
     | '/app/clipping/withdrawals'
+    | '/lovable/email/transactional/preview'
     | '/app/campaigns/'
     | '/app/clipping/'
   fileRoutesByTo: FileRoutesByTo
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/app/clipping/overview'
     | '/app/clipping/videos'
     | '/app/clipping/withdrawals'
+    | '/lovable/email/transactional/preview'
     | '/app/campaigns'
     | '/app/clipping'
   id:
@@ -374,6 +386,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/clipping/overview'
     | '/_authenticated/app/clipping/videos'
     | '/_authenticated/app/clipping/withdrawals'
+    | '/lovable/email/transactional/preview'
     | '/_authenticated/app/campaigns/'
     | '/_authenticated/app/clipping/'
   fileRoutesById: FileRoutesById
@@ -387,6 +400,7 @@ export interface RootRouteChildren {
   RCodeRoute: typeof RCodeRoute
   ApiPublicConversionsRoute: typeof ApiPublicConversionsRoute
   ApiPublicWireRoute: typeof ApiPublicWireRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -594,6 +608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppClippingWithdrawalsRouteImport
       parentRoute: typeof AuthenticatedAppClippingRoute
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -694,6 +715,7 @@ const rootRouteChildren: RootRouteChildren = {
   RCodeRoute: RCodeRoute,
   ApiPublicConversionsRoute: ApiPublicConversionsRoute,
   ApiPublicWireRoute: ApiPublicWireRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
