@@ -99,6 +99,13 @@
       "when": 1795349891807,
       "tag": "0013_wire_plan_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795350187492,
+      "tag": "0014_add_second_admin",
+      "breakpoints": true
     }
   ]
 }
