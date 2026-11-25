@@ -234,6 +234,32 @@ export type Database = {
           },
         ]
       }
+      clipping_budget_alerts: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          level: string
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          level: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          level?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clipping_budget_alerts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "clipping_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clipping_budget_transactions: {
         Row: {
           amount: number
@@ -507,6 +533,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
           user_id: string
+          wire_intent_id: string | null
         }
         Insert: {
           account_holder?: string
@@ -522,6 +549,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: string
           user_id: string
+          wire_intent_id?: string | null
         }
         Update: {
           account_holder?: string
@@ -537,6 +565,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: string
           user_id?: string
+          wire_intent_id?: string | null
         }
         Relationships: [
           {
@@ -1040,10 +1069,19 @@ export type Database = {
         Returns: Json
       }
       clipping_balance: { Args: { p_campaign: string }; Returns: number }
+      clipping_budget_alert: { Args: { p_campaign: string }; Returns: Json }
       clipping_media_access: { Args: { p_path: string }; Returns: boolean }
       clipping_member: { Args: { p_id: string }; Returns: boolean }
       clipping_owns: { Args: { p_id: string }; Returns: boolean }
       clipping_snapshot: { Args: never; Returns: Json }
+      clipping_wire_attach: {
+        Args: { p_id: string; p_intent: string }
+        Returns: undefined
+      }
+      clipping_wire_mark_paid: {
+        Args: { p_amount: number; p_intent: string }
+        Returns: boolean
+      }
       create_payouts: { Args: { p_period: string }; Returns: number }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       join_campaign: { Args: { p_campaign: string }; Returns: string }
