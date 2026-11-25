@@ -113,6 +113,13 @@
       "when": 1795634629544,
       "tag": "0015_clipping_wire_topup_alerts",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795635166238,
+      "tag": "0016_remove_second_admin",
+      "breakpoints": true
     }
   ]
 }
