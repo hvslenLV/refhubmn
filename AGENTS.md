@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## RefHub architecture
+- Keep onboarding instructions and participation guidance on a public guide route linked from shared navigation; explain existing payment flows without introducing financial policy through copy.
 - Keep all public content at top-level routes and business workspace pages under the pathless authenticated layout, because browser sessions cannot gate SSR.
 - Use generated Cloud clients and owner-scoped database functions for workspace aggregation and status transitions, because totals and payouts must remain accurate beyond Data API pagination.
 - Keep profile fields separate from roles and enforce organization ownership in database policies, because editable profile data must never confer business access.

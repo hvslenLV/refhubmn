@@ -1,0 +1,74 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { BookOpen, Building2, Link2, Clapperboard, ShieldCheck, ArrowRight, CheckCircle2, ChevronDown, Wallet, CircleAlert } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { PublicHeader } from '@/components/refhub/public-header';
+import { head } from '@/lib/refhub';
+
+export const Route = createFileRoute('/guide')({
+  head: () => head('Гарын авлага ба оролцох дүрэм', 'RefHub-д байгууллага, түнш, клипперээр хэрхэн эхлэх, үр дүнгээ баталгаажуулах, төлбөр болон орлогоо авах дэлгэрэнгүй заавар.'),
+  component: Guide,
+});
+
+type Destination = '/auth' | '/app' | '/app/billing' | '/app/campaigns' | '/app/partners' | '/app/payouts' | '/app/settings' | '/app/explore' | '/app/clipping' | '/app/clipping/videos' | '/app/clipping/earnings' | '/app/clipping/withdrawals';
+type Step = { title: string; text: string; detail: string; to: Destination; action: string };
+
+const businessSteps: Step[] = [
+  { title: 'Бүртгэлээ нээж, ажлын төрлөө сонго', text: 'Имэйлээр бүртгүүлж, ирсэн баталгаажуулах холбоосыг нээгээд байгууллагаар нэвтэрнэ.', detail: 'Борлуулалт авчрах түнш хэрэгтэй бол түншлэл; богино видео, үзэлт хэрэгтэй бол Clipping сонгоно. Эдгээрийн орлого, төлбөрийн тооцоо тусдаа.', to: '/auth', action: 'Бүртгүүлэх / нэвтрэх' },
+  { title: 'Түншлэл эхлүүлэх багцаа идэвхжүүл', text: 'Starter — 49,000₮ / сар, 3 хүртэл кампанит ажил. Growth — 149,000₮ / сар, хязгааргүй кампанит ажил.', detail: 'Free бүртгэлээр түншлэлийн кампанит ажил үүсгэхгүй. QPay / Wire төлбөр баталгаажмагц багц идэвхжинэ. Дансаар төлсөн бол гүйлгээний мэдээллээ илгээж админы баталгаажуулалтыг хүлээнэ. Багцын үнэ нь түншид олгох шимтгэлээс тусдаа.', to: '/app/billing', action: 'Багц ба төлбөр' },
+  { title: 'Ажлынхаа нөхцөлийг тодорхой зарла', text: 'Түншлэлийн ажилд дэлгүүрийн холбоос, шимтгэлийн хувь эсвэл тогтмол дүнгээ тохируулна.', detail: 'Clipping ажилд эх видео, хийх контентын заавар, платформ, хугацаа, үзэлт / хөрвүүлэлтийн үнэ болон урамшууллын дээд хэмжээг оруулна. Нооргоо хадгалж, шалгуулахаар илгээнэ.', to: '/app/campaigns', action: 'Түншлэлийн ажил үүсгэх' },
+  { title: 'Төлбөр ба үр дүнг тусад нь хяна', text: 'Түншийн холбоосын даралт шууд бүртгэгдэнэ. Борлуулалт бүртгэгдэхийн тулд төлөгдсөн захиалгын мэдээлэл шаардлагатай.', detail: 'Өөрийн сайтад холболт суулгах бол ажлын дэлгэрэнгүй дэх «Борлуулалтын хяналт» зааврыг программистдаа өгнө. Холболтгүй бол борлуулалтаа гараар бүртгэнэ. Clipping-ийн төсвийг QPay эсвэл дансаар баталгаажуулна; урамшуулал батлахад хангалттай үлдэгдэл хэрэгтэй.', to: '/app/partners', action: 'Түншүүдийн үр дүн' },
+  { title: 'Бодит үр дүнгээ шалгаж, тооцоогоо хаа', text: 'Түншлэлийн борлуулалтыг байгууллага шалгаж батална. Clipping-ийн үзэлт, хөрвүүлэлтийг админ шалгана.', detail: 'Түншлэлийн шимтгэл, төлсөн төлөвийг «Төлбөрийн тооцоо»-нд хөтөлнө; энэ нь банкнаас автоматаар шилжүүлэх үйлдэл биш. Clipping ажлыг эцэслэн дуусгасны дараа шинэ урамшуулал батлахгүй тул бүх илгээлт, тооцоог урьдчилан тулгана.', to: '/app/payouts', action: 'Төлбөрийн тооцоо' },
+];
+const partnerSteps: Step[] = [
+  { title: 'Үнэгүй бүртгүүлээд дансаа хадгал', text: 'Түншээр оролцоход багц худалдаж авах шаардлагагүй.', detail: 'Имэйлээ баталгаажуулаад «Тохиргоо»-нд нэр, банк, дансны дугаар, данс эзэмшигчийн нэрээ зөв оруулна. Мөнгө хүлээн авахын тулд дансны мэдээллээ нягтал.', to: '/app/settings', action: 'Дансаа тохируулах' },
+  { title: 'Өөрт тохирох ажилд нэгд', text: '«Бүх кампанит ажил»-аас байгууллага, бүтээгдэхүүн, шимтгэлийн нөхцөлийг харж сонгоно.', detail: 'Нэгдэхээс өмнө хэдэн хувийн эсвэл хэдэн төгрөгийн шимтгэл авах, ямар борлуулалт шаардлага хангахыг ажлын нөхцөлөөс уншина.', to: '/app/explore', action: 'Түншлэлийн ажил хайх' },
+  { title: 'Зөвхөн өөрийн түншийн холбоосыг түгээ', text: 'Нэгдсэн ажлынхаа холбоосыг хуулж, сошиал хуудас эсвэл өөрийн контентод байрлуулна.', detail: 'Дэлгүүрийн энгийн холбоос биш, өөрийн кодтой RefHub холбоосыг ашигла. Бусдын холбоосоор орсон борлуулалт таны кодод тооцогдохгүй.', to: '/app/explore', action: 'Ажлаа сонгох' },
+  { title: 'Батлагдсан шимтгэлээ хяна', text: 'Самбар эсвэл өөрийн портал дээр даралт, борлуулалт, хүлээгдэж буй болон батлагдсан шимтгэлээ харна.', detail: 'Даралт бүр орлого биш. Хүлээгдэж буй борлуулалт байгууллагын шалгалтаар батлагдаж байж шимтгэл болно. Түншлэлийн төлбөрийг тухайн байгууллагын тооцоогоор авна; Clipping-ийн «Татан авах» хүсэлттэй андуурч болохгүй.', to: '/app', action: 'Миний түншлэл' },
+];
+const clipperSteps: Step[] = [
+  { title: 'Бүтээгчээр оролцож, дансаа тохируул', text: 'Clipping хэсэгт «Бүтээгчээр оролцох» сонгоно. Клипперээр нэгдэх нь үнэгүй.', detail: '«Тохиргоо»-нд банк, дансны дугаар, эзэмшигчийн нэрээ бүрэн хадгал. Татан авах хүсэлт гаргахдаа энэ мэдээлэл ашиглагдана.', to: '/app/clipping', action: 'Clipping нээх' },
+  { title: 'Нөхцөлөө уншаад ажилд нэгд', text: 'Идэвхтэй ажлын үнэ, хугацаа, үлдсэн төсөв, платформ, нэг видеоны урамшууллын хязгаарыг шалгана.', detail: '«Үнэгүй нэгдэх» дарсны дараа эх видео болон хийх контентын заавраа нээнэ. CPM — 1,000 батлагдсан үзэлт тутмын урамшуулал; CPA — нэг батлагдсан хөрвүүлэлтийн урамшуулал; Hybrid — хоёуланг тооцох загвар.', to: '/app/clipping', action: 'Ажил сонгох' },
+  { title: 'Зааврын дагуу видео хийж нийтэл', text: 'Зөвшөөрөгдсөн платформ дээр эх видеогоос богино контент хийж, шаардлагатай hashtag болон тайлбарыг оруулна.', detail: 'Хугацаа, хориглосон агуулга болон брэндийн зааврыг баримтал. Нийтэлсэн видео олон нийтэд нээлттэй байх ёстой. Бусдын видеог өөрийн ажил мэт илгээж болохгүй.', to: '/app/clipping', action: 'Ажлын заавраа нээх' },
+  { title: 'Холбоосоо илгээж, шалгалтаа хяна', text: 'Ажлын дэлгэрэнгүйгээс «Видео илгээх» дарж, нийтийн холбоос, нийтэлсэн огноо, одоогийн үзэлтээ оруулна.', detail: 'Нотлох зураг, тайлбар нэмж болно. «Миний видеонууд»-аас шалгалтын төлөв, админы тайлбарыг хар. Засвар шаардлагатай бол засаж дахин илгээ. Өөрөө оруулсан үзэлт автоматаар баталгаажсан орлого болохгүй.', to: '/app/clipping/videos', action: 'Миний видеонууд' },
+  { title: 'Батлагдсан орлогоосоо татан авах хүсэлт гарга', text: '«Орлого» эсвэл «Татан авалт»-д ашиглах боломжтой үлдэгдлээсээ дүн сонгож хүсэлт илгээнэ.', detail: 'Админ хүсэлт болон дансыг шалгаж, банкны шилжүүлгийг гараар хийнэ. «Шилжүүлж байна» нь «Төлсөн» гэсэн үг биш. Төлсөн төлөв, гүйлгээний тайлбарыг «Татан авалт»-аас шалгана; хүсэлт илгээхэд мөнгө шууд автоматаар орохгүй.', to: '/app/clipping/withdrawals', action: 'Татан авалт' },
+];
+const rules = [
+  ['Бодит үр дүн л тооцогдоно', 'Хуурамч захиалга, бот / худалдаж авсан үзэлт, засварласан нотолгоо ашиглаж болохгүй. Даралт, мэдүүлсэн үзэлт, баталгаажаагүй төсөөлөл нь төлөх орлого биш.'],
+  ['Контент ашиглах эрхээ хүндэтгэ', 'Тухайн ажилд өгсөн эх материал, брэндийн зааврын хүрээнд контент хий. Бусдын видео, нэр, хувийн мэдээллийг зөвшөөрөлгүй ашиглахгүй; гишүүдэд зориулсан эх материалыг дур мэдэн тараахгүй.'],
+  ['Нэг видео, нэг үнэн зөв илгээлт', 'Нэг видеоны холбоосыг давхар илгээхгүй. Өөрийн нийтэлсэн холбоос, зөв огноо, бодит үзэлтээ оруул. Видео шалгах боломжтой, олон нийтэд нээлттэй байна.'],
+  ['Ажил бүрийн нөхцөлийг мөрд', 'Зөвшөөрөгдсөн платформ, hashtag, хугацаа, хориглосон агуулга, урамшууллын хязгаарыг нэгдэхээсээ өмнө унш. Нөхцөл зөрчсөн илгээлтэд засвар шаардах эсвэл татгалзах шийдвэр гарч болно.'],
+  ['Төлбөрийн төлөвийг зөв ойлго', 'Багцын төлбөр, Clipping төсөв, түншийн шимтгэл гурвын тооцоо тусдаа. Дансаар төлсөн хүсэлтийг админ бодит гүйлгээтэй тулгана. Банканд шилжээгүй байхад «Төлсөн» гэж тэмдэглэхгүй.'],
+  ['Асуудлаа нотолгоотой тайлбарла', 'Шалгалтын тайлбарыг уншиж, шаардлагатай засвар эсвэл баримтаа өг. Байгууллага видео дээр «Асуудал тэмдэглэх» ашиглаж болно. Нууц үг, кампанит ажлын нууц түлхүүр, бусдын банкны мэдээллийг нийтлэхгүй.'],
+];
+const faqs = [
+  ['Бүртгүүлсэн ч имэйл ирэхгүй бол яах вэ?', 'Имэйл хаягаа зөв бичсэн эсэх, Spam / Junk хавтсаа шалга. Баталгаажуулах холбоосыг нээгээд нэвтэрнэ. Нууц үгээ мартсан бол нэвтрэх хуудасны сэргээх сонголтыг ашигла.'],
+  ['Орлого яагаад 0₮ байна вэ?', 'Түншлэлд төлөгдсөн борлуулалт бүртгэгдэж, батлагдсан эсэхийг шалга. Clipping-д видео илгээсэн төдийд орлого үүсэхгүй: админ баталсан үзэлт / хөрвүүлэлт, ажлын хязгаар, үлдсэн төсвөөр тооцно.'],
+  ['Clipping-ийн 10% шимтгэлийг хэзээ авдаг вэ?', 'Зөвхөн бодитоор батлагдсан зарцуулалтын 10% нь RefHub-д, 90% нь бүтээгчид ногдоно. Зөвхөн төсөв цэнэглэсний төлөө шимтгэл авахгүй. Жишээ: 100,000₮ бодит зарцуулалт = 90,000₮ урамшуулал + 10,000₮ RefHub шимтгэл.'],
+  ['Ажил дуусахад үлдсэн Clipping төсөв яах вэ?', 'Зарцуулагдаагүй үлдэгдлийг дууссан ажлын дэлгэрэнгүйгээс буцаах хүсэлт гаргах эсвэл өөрийн тохирох ажилд шилжүүлж ашиглах боломжтой. Буцаалтыг админ шалгаж баталгаажуулна.'],
+  ['Байгууллага ажил дууссаны дараа төсвөө төлж болох уу?', 'Багцын төлбөрийг түншлэлийн ажил эхлүүлэхийн өмнө төлнө. Түншийн шимтгэлийг борлуулалт батлагдсаны дараах тооцоогоор шийднэ. Одоогийн Clipping-д урамшуулал батлахад баталгаажсан төсвийн үлдэгдэл шаардлагатай; урьдчилж төсөвгүйгээр дараа төлөх горим автоматаар нээгдээгүй.'],
+  ['Хэдий хугацаанд мөнгө дансанд орох вэ?', 'Clipping-ийн татан авалт нь админ шалгаж, гараар банканд шилжүүлэх урсгалтай. Энд тогтсон хугацаа эсвэл шууд шилжих амлалт байхгүй. «Татан авалт»-аас төлөв болон гүйлгээний тайлбараа харна.'],
+];
+
+function Steps({ items }: { items: Step[] }) {
+  return <ol className="divide-y">{items.map((step, index) => <li key={step.title} className="flex gap-4 py-6 sm:gap-6">
+    <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-primary">{index + 1}</span>
+    <div className="min-w-0 flex-1"><h3 className="text-lg font-bold">{step.title}</h3><p className="mt-2 leading-7">{step.text}</p><p className="mt-2 text-sm leading-7 text-muted-foreground">{step.detail}</p><Button variant="outline" size="sm" className="mt-4 h-auto min-h-9 whitespace-normal text-left" asChild><Link to={step.to}>{step.action}<ArrowRight className="shrink-0"/></Link></Button></div>
+  </li>)}</ol>;
+}
+function Guide() {
+  return <><PublicHeader/><main className="container-page max-w-5xl pb-16">
+    <header className="border-b pb-8 pt-8 sm:pt-12"><span className="flex items-center gap-2 text-sm font-semibold text-primary"><BookOpen size={18}/>RefHub · Эхлэх заавар</span><h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Гарын авлага ба дүрэм</h1><p className="mt-4 max-w-2xl leading-7 text-muted-foreground">Байгууллагаар ажил зарлах уу, түншээр борлуулалт авчрах уу, эсвэл богино видео хийх үү? Өөрт тохирох заавраа сонгоорой.</p><div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm"><span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-success"/>Түнш, клипперт үнэгүй</span><span className="flex items-center gap-2"><ShieldCheck size={16} className="text-primary"/>Зөвхөн батлагдсан үр дүн</span></div></header>
+    <Tabs defaultValue="business" className="mt-7">
+      <TabsList aria-label="Гарын авлагын төрөл" className="grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-4"><TabsTrigger value="business" className="gap-2 py-3"><Building2 size={17}/>Байгууллага</TabsTrigger><TabsTrigger value="partner" className="gap-2 py-3"><Link2 size={17}/>Түнш</TabsTrigger><TabsTrigger value="clipper" className="gap-2 py-3"><Clapperboard size={17}/>Клиппер</TabsTrigger><TabsTrigger value="rules" className="gap-2 py-3"><ShieldCheck size={17}/>Дүрэм</TabsTrigger></TabsList>
+      <TabsContent value="business" className="pt-6"><h2 className="text-2xl font-bold">Ажлаа зарлахаас тооцоогоо хаах хүртэл</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">Багцын төлбөр болон ажлын урамшууллын төсөв нь тусдаа төлбөр.</p><Steps items={businessSteps}/><Button variant="outline" asChild><Link to="/app/clipping"><Clapperboard/>Clipping ажил үүсгэх</Link></Button></TabsContent>
+      <TabsContent value="partner" className="pt-6"><h2 className="text-2xl font-bold">Холбоосоо түгээж, борлуулалтаас шимтгэл ол</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">Түншлэлийн орлогыг Clipping-ийн орлогоос тусад нь хянана.</p><Steps items={partnerSteps}/></TabsContent>
+      <TabsContent value="clipper" className="pt-6"><h2 className="text-2xl font-bold">Богино видеогоос батлагдсан орлого хүртэл</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">Үзэлт оруулах, орлого батлагдах, банканд төлөгдөх нь гурван өөр үе шат.</p><Steps items={clipperSteps}/></TabsContent>
+      <TabsContent value="rules" className="pt-6"><h2 className="text-2xl font-bold">Оролцох үндсэн дүрэм</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">Эдгээрийг тухайн кампанит ажлын дэлгэрэнгүй нөхцөлтэй хамт уншина.</p><div className="mt-5 divide-y">{rules.map(([title,text],i)=><section key={title} className="py-5"><h3 className="flex gap-3 font-bold"><span className="text-primary">0{i+1}</span>{title}</h3><p className="mt-2 pl-8 text-sm leading-7 text-muted-foreground">{text}</p></section>)}</div></TabsContent>
+    </Tabs>
+    <section className="mt-8 border-y bg-success-soft px-4 py-6 sm:px-6"><h2 className="flex items-center gap-2 text-lg font-bold"><Wallet className="text-success" size={21}/>Clipping: 90% бүтээгчид · 10% RefHub-д</h2><p className="mt-3 text-sm leading-7">100,000₮ бодитоор зарцуулбал <strong>90,000₮ урамшуулал</strong> + <strong>10,000₮ RefHub шимтгэл</strong>. Шимтгэлийг төсөв байршуулсанд биш, батлагдсан урамшууллын бодит зарцуулалтад тооцно.</p><p className="mt-2 text-sm leading-7 text-muted-foreground">Энэ хуваарилалт Clipping-д хамаарна. Түншлэлийн шимтгэлийг ажил бүрт байгууллага өөрөө тохируулдаг.</p></section>
+    <section className="mt-10"><h2 className="text-2xl font-bold">Түгээмэл асуулт</h2><div className="mt-4">{faqs.map(([q,a])=><details key={q} className="faq-row"><summary>{q}<ChevronDown size={18} className="shrink-0"/></summary><p>{a}</p></details>)}</div></section>
+    <div className="mt-8 flex items-start gap-3 text-sm leading-7 text-muted-foreground"><CircleAlert size={20} className="mt-1 shrink-0 text-warning"/><p>Энэ нь ашиглах заавар болон одоогийн ажиллагааны тайлбар. Орлого, борлуулалт, үзэлт эсвэл төлбөрийн хугацааг баталгаатай амлахгүй. Ажил бүрийн нөхцөлөө заавал нягтлаарай.</p></div>
+    <footer className="mt-8 flex flex-wrap gap-3 border-t pt-6"><Button asChild><Link to="/auth">Эхлэх / нэвтрэх<ArrowRight/></Link></Button><Button variant="outline" asChild><Link to="/">Нүүр хуудас</Link></Button></footer>
+  </main></>;
+}

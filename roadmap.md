@@ -1,4 +1,8 @@
 # RefHub
+- [x] Анхны хэрэглэгчийн гарын авлага: байгууллага, түнш, клипперийн алхамууд ба дүрэм
+- [x] Гарын авлагыг нүүр хуудас, бүртгэл, самбараас нээх; утас болон компьютероор шалгах
+
+## Өмнөх ажлын жагсаалт (энэ өөрчлөлтийн хүрээнд дахин аудит хийгээгүй)
 - [x] Mongolian public home, pricing, FAQ and email/Google authentication (Google configured; provider round-trip not browser-tested)
 - [x] Profiles, organizations, secure business-owner and partner access
 - [x] Dashboard, campaign management, affiliates and conversion decisions
