@@ -368,6 +368,7 @@ export type Database = {
           max_clippers: number
           max_total_payout: number
           max_video_payout: number
+          min_views: number
           payment_model: string
           platforms: string[]
           review_note: string
@@ -395,6 +396,7 @@ export type Database = {
           max_clippers?: number
           max_total_payout: number
           max_video_payout: number
+          min_views?: number
           payment_model: string
           platforms?: string[]
           review_note?: string
@@ -422,6 +424,7 @@ export type Database = {
           max_clippers?: number
           max_total_payout?: number
           max_video_payout?: number
+          min_views?: number
           payment_model?: string
           platforms?: string[]
           review_note?: string
