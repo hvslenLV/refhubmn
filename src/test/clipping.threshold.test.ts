@@ -11,7 +11,7 @@ let campaign='';let video='';let funding='';
 async function identity(id:string){await db.query(`SELECT set_config('request.jwt.claim.sub',$1,false)`,[id]);}
 async function action(name:string,payload:Record<string,unknown>){const result=await db.query<{result:Record<string,unknown>}>(`SELECT public.clipping_action_secure($1,$2::jsonb) result`,[name,JSON.stringify(payload)]);const row=result.rows[0];if(!row)throw new Error('Missing result');return row.result;}
 async function scalar(sql:string){const r=await db.query<{value:number}>(sql);const row=r.rows[0];if(!row)throw new Error('Missing scalar');return Number(row.value);}
-const spec=()=>({title:'Isolated financial test',brand_name:'Test',source_url:'https://example.org/source',platforms:['youtube'],budget:1000000,payment_model:'CPM',cpm_rate:90000,cpa_rate:0,max_video_payout:900000,max_total_payout:900000,starts_at:new Date(Date.now()-86400000).toISOString(),ends_at:new Date(Date.now()+86400000).toISOString(),max_clippers:2,min_views:2000,cpm_rate:1000});
+const spec=()=>({title:'Isolated financial test',brand_name:'Test',source_url:'https://example.org/source',platforms:['youtube'],budget:1000000,payment_model:'CPM',cpa_rate:0,max_video_payout:900000,max_total_payout:900000,starts_at:new Date(Date.now()-86400000).toISOString(),ends_at:new Date(Date.now()+86400000).toISOString(),max_clippers:2,min_views:2000,cpm_rate:1000});
 const approval=(views=1000,batch='00000000-0000-4000-8000-000000000010')=>({submission_id:video,status:'approved',verified_views:views,verified_conversions:0,note:'Verified in isolated database only',batch_key:batch});
 
 beforeAll(async()=>{
