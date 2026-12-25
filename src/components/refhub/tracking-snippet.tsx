@@ -178,6 +178,7 @@ def record_conversion(code: str, order_id: str, revenue: float):
           <p className="mt-3 text-sm text-muted-foreground">
             Дэлгүүрийн <strong className="text-foreground">бүх хуудасны</strong> <code>&lt;head&gt;</code> дотор (эсвэл <code>&lt;/body&gt;</code>-ийн өмнө) хуулж тавина. Shopify, WordPress зэрэгт "Custom code / Header scripts" хэсэгт байрлуулна.
           </p>
+          <p className="mt-2 text-sm text-warning">Shopify дээр борлуулалт автоматаар бүртгэгдэхгүй. Борлуулалтаа "Борлуулалт бүртгэх" товчоор гараар оруулна уу.</p>
           <Code title="1-р код · Бүх хуудсанд" code={capture} />
           <p className="mt-3 text-xs text-muted-foreground">Юу хийдэг: ?ref= уншина → cookie {days} хоног → localStorage нөөц (Safari) → хаягийг цэвэрлэнэ → захиалгын form-д refhub_ref нэмнэ.</p>
         </>

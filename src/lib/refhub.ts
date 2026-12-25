@@ -9,6 +9,7 @@ export const number = (value:number) => new Intl.NumberFormat('en-US').format(va
 export const PLANS = [{name:'Free',price:0,subtitle:'Түншүүдэд үргэлж үнэгүй',features:['Кампанит ажилд түншээр нэгдэх','Өөрийн referral холбоос','Даралт, борлуулалт, шимтгэлийн тайлан','Кампанит ажил эхлүүлэх боломжгүй']},{name:'Starter',price:49000,subtitle:'Жижиг бизнесүүдэд',features:['3 хүртэл кампанит ажил','Хязгааргүй түнш','Борлуулалт батлах / татгалзах','Сарын төлбөрийн тооцоо, CSV']},{name:'Growth',price:149000,subtitle:'Өсөж буй бизнесүүдэд',features:['Хязгааргүй кампанит ажил','Starter-ийн бүх боломж','Дэлгүүрийн автомат борлуулалт хянах','Түншийн хувийн портал']}];
 export const CAMPAIGN_LIMIT:Record<string,number>={Free:0,Starter:3,Growth:Infinity};
 export const canCreateCampaign=(plan:string|undefined|null,count:number)=>count<(CAMPAIGN_LIMIT[plan||'Free']??0);
+export const PLAN_REFUND_RULE='Багц идэвхжсэний дараа багцын төлбөрийг буцаахгүй. Төлөхөөсөө өмнө багц танд тохирох эсэхийг шалгаарай.';
 export const DEFAULT_COOKIE_DAYS=30;
 export function referralDestination(dest:string,code:string) { const url=new URL(dest); url.searchParams.append('ref',code); return url.toString(); }
 export function commission(revenue:number,type:'percent'|'fixed',value:number) { return type==='percent'?Math.round(revenue*value)/100:value; }
